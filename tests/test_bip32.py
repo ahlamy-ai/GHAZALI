@@ -14,3 +14,11 @@ def test_bip32_master_extended_keys_match_vector_1():
     root = Bip32Secp256k1.FromSeed(SEED)
     assert root.PublicKey().ToExtended() == EXPECTED_XPUB
     assert root.PrivateKey().ToExtended() == EXPECTED_XPRV
+
+
+def test_bip32_deep_child_extended_public_key_matches_vector_1():
+    root = Bip32Secp256k1.FromSeed(SEED)
+    child = root.DerivePath("m/0'/1/2'/2/1000000000")
+    assert child.PublicKey().ToExtended() == (
+        "xpub6H1LXWLaKsWFhvm6RVpEL9P4KfRZSW7abD2ttkWP3SSQvnyA8FSVqNTEcYFgJS2UaFcxupHiYkro49S8yGasTvXEYBVPamhGW6cFJodrTHy"
+    )
