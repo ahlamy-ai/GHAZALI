@@ -10,12 +10,38 @@ import json
 import re
 from dataclasses import asdict, dataclass
 
+SECP256K1_P = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEFFFFFC2F
+
 
 @dataclass(frozen=True)
 class Classification:
     script_type: str
     public_key_exposure: str
     explanation: str
+
+
+def _valid_secp256k1_pubkey(key: bytes) -> bool:
+    """Check SEC compressed/uncompressed encoding and secp256k1 curve membership."""
+    if len(key) == 33 and key[0] in (0x02, 0x03):
+        x = int.from_bytes(key[1:], "big")
+        if x >= SECP256K1_P:
+            return False
+        rhs = (pow(x, 3, SECP256K1_P) + 7) % SECP256K1_P
+        # secp256k1 p == 3 (mod 4), so this computes a square-root candidate.
+        y = pow(rhs, (SECP256K1_P + 1) // 4, SECP256K1_P)
+        if pow(y, 2, SECP256K1_P) != rhs:
+            return False
+        # The prefix encodes the required y parity.
+        return (y & 1) == (key[0] & 1) or y == 0
+
+    if len(key) == 65 and key[0] == 0x04:
+        x = int.from_bytes(key[1:33], "big")
+        y = int.from_bytes(key[33:65], "big")
+        if x >= SECP256K1_P or y >= SECP256K1_P:
+            return False
+        return pow(y, 2, SECP256K1_P) == (pow(x, 3, SECP256K1_P) + 7) % SECP256K1_P
+
+    return False
 
 
 def classify_script_pubkey(script_hex: str) -> Classification:
@@ -40,10 +66,16 @@ def classify_script_pubkey(script_hex: str) -> Classification:
             or (key_len == 65 and len(key) == 65 and key[0] == 0x04)
         )
         if valid_shape:
+            if not _valid_secp256k1_pubkey(key):
+                return Classification(
+                    "P2PK",
+                    "INVALID_PUBLIC_KEY_POINT",
+                    "The script has a P2PK-like shape, but its public-key bytes are not a valid secp256k1 curve point.",
+                )
             return Classification(
                 "P2PK",
                 "DIRECT_PUBLIC_KEY",
-                "The output script directly contains a public-key encoding. This checks structure only, not curve-point validity.",
+                "The output script directly contains a structurally valid secp256k1 public-key point.",
             )
 
     # Pay-to-public-key-hash.
