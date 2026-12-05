@@ -30,6 +30,7 @@ Independent, evidence-driven research into Bitcoin cryptography, wallet standard
 - `tests/` — offline BIP conformance and regression tests.
 - `reports/` — dated research reports.
 - `bitcoin_core/` — source-review notes.
+- `quantum_research/` — quantum threat-modeling workstream.
 - `.github/workflows/` — automated test execution.
 
 ## Run the tests
@@ -49,7 +50,7 @@ The initial suite checks selected published vectors for BIP39 mnemonic validatio
 
 Record the exact software version, operating system, commands, test vectors, expected output, actual output, and limitations for every experiment. Never publish real recovery phrases, private keys, tokens, or personal data.
 
-See [the methodology](docs/methodology.md), [the roadmap](docs/research-roadmap.md), [contributing](CONTRIBUTING.md), and [security policy](SECURITY.md).
+See [the methodology](docs/methodology.md), [the roadmap](docs/research-roadmap.md), [the quantum-risk report](reports/2026-12-05-quantum-risk-alice-bob-google.md), [the sponsorship brief](docs/sponsorship-brief.md), [contributing](CONTRIBUTING.md), and [security policy](SECURITY.md).
 
 ## Disclaimer
 
