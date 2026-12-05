@@ -4,25 +4,25 @@ No Bitcoin vulnerability has been discovered or verified by GHAZALI.
 
 | ID | Area | Status | Evidence | Next step |
 |---|---|---|---|---|
-| GZ-001A | BIP39 checksum and seed vectors | VERIFIED | GitHub Actions run #28: 3 tests passed | Expand Unicode normalization vectors |
-| GZ-001B | BIP32 master and deep child vectors | VERIFIED | GitHub Actions run #28: 2 tests passed | Add hardened/non-hardened edge cases |
-| GZ-001C | BIP84 first and second receive addresses | VERIFIED | GitHub Actions run #28: 2 tests passed | Add address invalid-input cases |
-| GZ-001D | BIP44 and BIP49 first receive addresses | VERIFIED | GitHub Actions run #28: 2 tests passed | Add more published vectors |
-| GZ-002 | Script exposure classifier | VERIFIED (limited scope) | GitHub Actions run #28: 16 classifier tests passed | Validate malformed script templates and compare with Bitcoin Core |
-| GZ-003 | Bitcoin Core source review | UNTESTED | No source commit reviewed by GHAZALI yet | Select a supported release and inspect defensive code paths |
+| GZ-001A | BIP39 checksum and seed vectors | VERIFIED | GitHub Actions run #36: suite passed; prior detailed run #28 recorded 3 BIP39 tests | Expand Unicode normalization vectors |
+| GZ-001B | BIP32 master and deep child vectors | VERIFIED | GitHub Actions run #36: suite passed; prior detailed run #28 recorded 2 BIP32 tests | Add hardened/non-hardened edge cases |
+| GZ-001C | BIP84 first and second receive addresses | VERIFIED | GitHub Actions run #36: suite passed; prior detailed run #28 recorded 2 BIP84 tests | Add address invalid-input cases |
+| GZ-001D | BIP44 and BIP49 first receive addresses | VERIFIED | GitHub Actions run #36: suite passed; prior detailed run #28 recorded 2 BIP44/BIP49 tests | Add more published vectors |
+| GZ-002 | Script exposure classifier | VERIFIED (limited scope) | 16 synthetic classifier tests are included in the 25-test suite | Validate additional malformed script templates and compare with Bitcoin Core |
+| GZ-003 | Bitcoin Core source review | IN PROGRESS | Reviewed fixed v32.1 inventory handling and public network backpressure fixes in PRs #36665 and #36667; no new issue identified | Inspect resource accounting and all queue insertion paths |
 | GZ-004 | Post-quantum migration | IN PROGRESS | Alice & Bob and Google resource estimates reviewed | Analyze candidate migration proposals |
 | GZ-005 | Practical quantum attack against Bitcoin | NOT DEMONSTRATED | Resource estimates are theoretical; no capable machine demonstrated | Track hardware evidence; do not claim a break |
 | GZ-006 | Public Bitcoin Core vulnerability patterns | IN PROGRESS | Official advisories and OSS-Fuzz documentation reviewed | Build a local regression/fuzzing plan without targeting live nodes |
 
 ## CI evidence
 
-GitHub Actions run #28 completed successfully on commit `929487f6a57abc788089a4a08f342d1a3ef1a13c`. The job reported **25 passed in 0.22s** on Ubuntu with Python 3.11.
+GitHub Actions run #36 completed successfully on commit `91ddad9e22c3ed4b66348207c1860516b8380fab`. Earlier detailed logs reported **25 passed**. Run #36 confirms the current commit's workflow completed successfully; the exact per-test count should be read from that run's logs rather than inferred from the status alone.
 
-The 25 tests include BIP39, BIP32, BIP44, BIP49, BIP84, and synthetic script-classifier tests. This verifies only the implemented test cases and dependency versions, not the security of Bitcoin Core or the Bitcoin network.
+The suite covers BIP39, BIP32, BIP44, BIP49, BIP84, and synthetic script-classifier tests. This verifies only implemented test cases and dependency versions, not the security of Bitcoin Core or the Bitcoin network.
 
 ## Public vulnerability research leads
 
-Official Bitcoin Core advisories show recurring defensive areas worth studying in a local test harness: peer-to-peer message handling, orphan transaction bookkeeping, resource bounds, block processing, and cross-platform networking behavior. These are research themes, not claims that GHAZALI has reproduced any vulnerability. See [the public advisory pattern review](../reports/2026-12-05-bitcoin-core-disclosure-patterns.md).
+Official Bitcoin Core advisories show recurring defensive areas worth studying in a local test harness: peer-to-peer message handling, orphan transaction bookkeeping, resource bounds, block processing, and cross-platform networking behavior. These are research themes, not claims that GHAZALI reproduced any vulnerability. See [the public advisory pattern review](../reports/2026-12-05-bitcoin-core-disclosure-patterns.md) and [the network backpressure source review](../reports/2026-12-05-network-backpressure-review.md).
 
 ## Quantum research note
 
