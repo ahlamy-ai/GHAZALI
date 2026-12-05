@@ -22,8 +22,10 @@ Checked items mean test code has been committed; they do not mean every test has
 
 ## Phase 3 — Bitcoin Core
 
-- [ ] Identify review target and exact release/commit
-- [ ] Map validation and consensus-critical code paths
+- [x] Identify review target and exact release/commit (Bitcoin Core v32.1)
+- [x] Map initial transaction-inventory handling path and its regression tests
+- [x] Document AI-assisted audit method and Project Loupe case study
+- [ ] Expand review to adjacent peer-message handlers and resource-bound invariants
 - [ ] Run existing unit and functional tests
 - [ ] Reproduce candidate issues only in local regtest/test environments
 
