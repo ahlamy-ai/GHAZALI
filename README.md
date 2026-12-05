@@ -45,7 +45,7 @@ python -m pytest -q
 
 GitHub Actions runs the same offline suite on pushes and pull requests to `main`.
 
-The initial hosted run passed six tests. Later BIP44/BIP49, deeper BIP32, and script-classifier tests were committed afterward and are not marked verified until a subsequent hosted run confirms them.
+The latest hosted run (#28) passed 25 tests in 0.22s on Python 3.11. It covers the current BIP39/BIP32/BIP44/BIP49/BIP84 vectors and synthetic script-classifier tests. This is limited conformance evidence, not a Bitcoin Core security audit.
 
 ## Offline quantum-risk utility
 
@@ -59,7 +59,7 @@ See [usage and limitations](quantum_research/USAGE.md). The utility does not que
 
 ## Research reports
 
-- [Alice & Bob and Google quantum resource estimates](reports/2026-12-05-quantum-risk-alice-bob-google.md)
+- [Alice & Bob and Google quantum resource estimates](reports/2026-12-05-quantum-risk-alice-bob-google.md)\n- [Bitcoin Core public disclosure patterns](reports/2026-12-05-bitcoin-core-disclosure-patterns.md)
 
 See [the methodology](docs/methodology.md), [the roadmap](docs/research-roadmap.md), [the sponsorship brief](docs/sponsorship-brief.md), [contributing](CONTRIBUTING.md), and [security policy](SECURITY.md).
 
