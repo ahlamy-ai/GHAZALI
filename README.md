@@ -2,14 +2,15 @@
 
 Independent, evidence-driven research into Bitcoin cryptography, wallet standards, protocol implementation, and post-quantum migration.
 
-**Project status:** Initial offline conformance suite added. Hosted CI result is pending; no vulnerability is claimed.
+**Project status:** Initial offline conformance tests and a first quantum-risk utility are committed. Later tests and the new utility await a hosted CI result. No vulnerability is claimed.
 
 ## Scope
 
 - Validate BIP39, BIP32, BIP44, BIP49, and BIP84 implementations against published test vectors.
 - Review Bitcoin Core code and public security documentation.
 - Build reproducible tests in isolated local environments (including regtest).
-- Study post-quantum signature migration and its protocol implications.
+- Study quantum resource estimates and post-quantum migration.
+- Build defensive, offline tools for user-supplied Bitcoin data.
 - Publish responsible, evidence-backed findings.
 
 ## Out of scope
@@ -22,15 +23,15 @@ Independent, evidence-driven research into Bitcoin cryptography, wallet standard
 
 - **VERIFIED** — independently reproducible result with test, environment, and evidence.
 - **UNPROVEN** — plausible hypothesis that lacks sufficient reproduction or evidence.
-- **UNTESTED** — not yet examined.
+- **UNTESTED** — not yet examined or not yet run in the recorded environment.
 
 ## Repository map
 
-- `docs/` — research process, roadmap, and commercial strategy.
+- `docs/` — research process, roadmap, commercial strategy, and project profile.
 - `tests/` — offline BIP conformance and regression tests.
 - `reports/` — dated research reports.
+- `quantum_research/` — quantum threat modeling and offline script exposure classifier.
 - `bitcoin_core/` — source-review notes.
-- `quantum_research/` — quantum threat-modeling workstream.
 - `.github/workflows/` — automated test execution.
 
 ## Run the tests
@@ -44,13 +45,23 @@ python -m pytest -q
 
 GitHub Actions runs the same offline suite on pushes and pull requests to `main`.
 
-The initial suite checks selected published vectors for BIP39 mnemonic validation and seed generation, BIP32 master extended-key serialization, and BIP44/BIP49/BIP84 first receiving addresses. Passing these tests confirms only the selected vectors and dependency versions; it is not a general security certification.
+The initial hosted run passed six tests. Later BIP44/BIP49, deeper BIP32, and script-classifier tests were committed afterward and are not marked verified until a subsequent hosted run confirms them.
 
-## Reproducibility
+## Offline quantum-risk utility
 
-Record the exact software version, operating system, commands, test vectors, expected output, actual output, and limitations for every experiment. Never publish real recovery phrases, private keys, tokens, or personal data.
+Classify a scriptPubKey that you explicitly provide:
 
-See [the methodology](docs/methodology.md), [the roadmap](docs/research-roadmap.md), [the quantum-risk report](reports/2026-12-05-quantum-risk-alice-bob-google.md), [the sponsorship brief](docs/sponsorship-brief.md), [contributing](CONTRIBUTING.md), and [security policy](SECURITY.md).
+```bash
+python -m quantum_research.script_exposure 0014aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+```
+
+See [usage and limitations](quantum_research/USAGE.md). The utility does not query Mainnet, scan addresses, or recover keys.
+
+## Research reports
+
+- [Alice & Bob and Google quantum resource estimates](reports/2026-12-05-quantum-risk-alice-bob-google.md)
+
+See [the methodology](docs/methodology.md), [the roadmap](docs/research-roadmap.md), [the sponsorship brief](docs/sponsorship-brief.md), [contributing](CONTRIBUTING.md), and [security policy](SECURITY.md).
 
 ## Disclaimer
 
