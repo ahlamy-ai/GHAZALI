@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use GHAZALI research, please cite this repository."
+title: "GHAZALI: Bitcoin Cryptography and Security Research"
+type: software
+repository-code: "https://github.com/ahlamy-ai/GHAZALI"
+license: MIT
+version: 0.1.0
+date-released: 2026-12-05
