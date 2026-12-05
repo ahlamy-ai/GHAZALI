@@ -2,7 +2,7 @@
 
 Independent, evidence-driven research into Bitcoin cryptography, wallet standards, protocol implementation, and post-quantum migration.
 
-**Project status:** Research scaffold initialized. No vulnerability is claimed.
+**Project status:** Initial offline conformance suite added. Hosted CI result is pending; no vulnerability is claimed.
 
 ## Scope
 
@@ -26,18 +26,30 @@ Independent, evidence-driven research into Bitcoin cryptography, wallet standard
 
 ## Repository map
 
-- `docs/` — research process, roadmap, and findings.
-- `tests/` — safe conformance and regression tests.
+- `docs/` — research process, roadmap, and commercial strategy.
+- `tests/` — offline BIP conformance and regression tests.
 - `reports/` — dated research reports.
 - `bitcoin_core/` — source-review notes.
+- `.github/workflows/` — automated test execution.
+
+## Run the tests
+
+Requires Python 3.11+.
+
+```bash
+python -m pip install -r requirements.txt
+python -m pytest -q
+```
+
+GitHub Actions runs the same offline suite on pushes and pull requests to `main`.
+
+The initial suite checks selected published vectors for BIP39 mnemonic validation and seed generation, BIP32 master extended-key serialization, and BIP44/BIP49/BIP84 first receiving addresses. Passing these tests confirms only the selected vectors and dependency versions; it is not a general security certification.
 
 ## Reproducibility
 
 Record the exact software version, operating system, commands, test vectors, expected output, actual output, and limitations for every experiment. Never publish real recovery phrases, private keys, tokens, or personal data.
 
-## Getting started
-
-See [the methodology](docs/methodology.md) and [the roadmap](docs/research-roadmap.md).
+See [the methodology](docs/methodology.md), [the roadmap](docs/research-roadmap.md), [contributing](CONTRIBUTING.md), and [security policy](SECURITY.md).
 
 ## Disclaimer
 
