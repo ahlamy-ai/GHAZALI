@@ -4,22 +4,31 @@ Date: 2026-12-05
 
 ## Scope
 
-This initial suite checks selected published vectors for:
+The repository now contains selected published-vector tests for:
 - BIP39 mnemonic checksum validation and seed generation.
-- BIP32 master extended public/private key serialization.
-- BIP84 first and second native SegWit receiving addresses.
+- BIP32 master extended public/private key serialization and a deep child derivation vector.
+- BIP44 first legacy receiving address.
+- BIP49 first nested-SegWit receiving address.
+- BIP84 first and second native-SegWit receiving addresses.
 
 ## Test sources
 
-- BIP39 specification and vectors: https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki
-- BIP32 specification and vectors: https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki
-- BIP84 specification and vectors: https://github.com/bitcoin/bips/blob/master/bip-0084.mediawiki
+- BIP39: https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki
+- BIP32: https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki
+- BIP44: https://github.com/bitcoin/bips/blob/master/bip-0044.mediawiki
+- BIP49: https://github.com/bitcoin/bips/blob/master/bip-0049.mediawiki
+- BIP84: https://github.com/bitcoin/bips/blob/master/bip-0084.mediawiki
+- SLIP-0132 Bitcoin address vectors: https://github.com/satoshilabs/slips/blob/master/slip-0132.md
 
-## Evidence status
+## Hosted CI evidence
 
-**UNTESTED in the hosted CI environment until the first workflow run completes.**
+GitHub Actions workflow run #1 completed with **6 passed in 0.15s**. That run covered the then-present BIP39, BIP32 master-key, and BIP84 address tests.
 
-The test cases are written against published vectors. A successful CI run will verify only these selected vectors and the tested dependency versions; it will not prove that all wallet implementations are secure or that Bitcoin cryptography has been broken.
+The BIP44/BIP49 tests and the deeper BIP32 child derivation test were committed after run #1. They remain **UNTESTED in hosted CI** until a subsequent run executes the current repository head.
+
+## Interpretation
+
+The successful run verifies only the six executed test cases and the dependency versions installed in that run. It does not prove all wallet implementations are secure, does not constitute an audit, and does not demonstrate a Bitcoin cryptographic break or vulnerability.
 
 ## Reproduction
 
