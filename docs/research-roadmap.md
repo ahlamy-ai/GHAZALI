@@ -1,27 +1,43 @@
 # Research roadmap
 
 ## Phase 1 — Standards conformance
-- [ ] BIP39 mnemonic checksum and seed test vectors
-- [ ] BIP32 master and child-key test vectors
-- [ ] BIP44 legacy derivation test vectors
-- [ ] BIP49 nested SegWit derivation test vectors
-- [ ] BIP84 native SegWit derivation test vectors
-- [ ] Bech32 checksum and witness-program validation
+
+- [x] BIP39 mnemonic checksum and seed test vectors
+- [x] BIP32 master extended-key test vector
+- [x] BIP44 first receiving address test vector
+- [x] BIP49 first receiving address test vector
+- [x] BIP84 first and second receiving address test vectors
+- [ ] Bech32 checksum and witness-program boundary tests
+- [ ] Expand BIP32 child derivation coverage, including hardened and non-hardened paths
+- [ ] Run and record the first successful hosted CI result
+
+The checked items mean test code has been committed. They do not mean the hosted test run has passed yet.
 
 ## Phase 2 — Implementation quality
+
 - [ ] API error-state handling tests (zero balance must not mean request failure)
 - [ ] Input validation and boundary tests
 - [ ] Dependency and reproducible-build review
+- [ ] Add test coverage reports and dependency vulnerability checks
 
 ## Phase 3 — Bitcoin Core
+
 - [ ] Identify review target and exact release/commit
 - [ ] Map validation and consensus-critical code paths
 - [ ] Run existing unit and functional tests
 - [ ] Reproduce candidate issues only in local regtest/test environments
 
 ## Phase 4 — Post-quantum readiness
+
 - [ ] Document current signature schemes and assumptions
 - [ ] Review candidate post-quantum signature trade-offs
 - [ ] Track upstream proposals and migration discussions
 
-No phase is complete until evidence and limitations are recorded.
+## Phase 5 — Sustainable project and revenue
+
+- [ ] Publish a concise project profile and technical portfolio
+- [ ] Identify relevant research grants and sponsorship programs
+- [ ] Identify security programs whose public scope matches the research
+- [ ] Prepare a clearly scoped paid audit offering only after expertise and methodology are demonstrated
+
+No phase is complete until evidence and limitations are recorded. Revenue is a target, not a guaranteed outcome.
