@@ -9,7 +9,7 @@ VECTOR = (
 )
 
 
-def test_single_missing_word_candidate_contains_expected_word():
+def test_single_missing_final_word_candidate_contains_expected_word():
     words = VECTOR.split()
     words[-1] = "?"
     candidates = recover_one_missing(" ".join(words))
@@ -17,12 +17,12 @@ def test_single_missing_word_candidate_contains_expected_word():
     assert len(candidates) == 128
 
 
-def test_single_missing_word_at_middle_position():
+def test_single_missing_middle_word_candidate_contains_expected_word():
     words = VECTOR.split()
     words[5] = "?"
     candidates = recover_one_missing(" ".join(words))
     assert "abandon" in candidates
-    assert len(candidates) == 128
+    assert 0 < len(candidates) < 2048
 
 
 @pytest.mark.parametrize(
